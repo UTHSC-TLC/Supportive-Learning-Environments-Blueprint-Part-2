@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Supportive Learning Environment Blueprint Part 2: Welcoming Learners">
+<title>Supportive Learning Environment Blueprint | Part 2</title>
+<style>
+  :root{
+    --navy:#163a5f;
+    --blue:#0b5cab;
+    --light-blue:#eaf3fb;
+    --teal:#08766f;
+    --green-bg:#edf8f4;
+    --ink:#1f2933;
+    --muted:#52616b;
+    --border:#bac6d0;
+    --soft:#f5f7f9;
+    --white:#fff;
+    --focus:#005fcc;
+    --danger:#a61b1b;
+    --danger-bg:#fff2f2;
+    --shadow:0 2px 9px rgba(18, 52, 86, .10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:#eef2f5; color:var(--ink);
+    font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.55;
+  }
+  .skip-link{
+    position:absolute; top:-100px; left:16px; z-index:200;
+    background:#fff; color:#102f4a; border:3px solid var(--focus);
+    border-radius:4px; padding:9px 13px; font-weight:700;
+  }
+  .skip-link:focus{top:16px}
+  header{
+    background:var(--navy); color:#fff; padding:34px 20px 30px;
+    border-bottom:7px solid #4c9bd1;
+  }
+  .header-inner, main, footer{max-width:1080px; margin:0 auto}
+  .eyebrow{margin:0 0 6px; font-size:.92rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#d4ecff}
+  h1{font-size:2rem; line-height:1.2; margin:0}
+  .subtitle{font-size:1.15rem; margin:8px 0 0; color:#e5f3ff}
+  main{padding:28px 20px 118px}
+  .intro, .section-card, .summary-panel{
+    background:var(--white); border:1px solid #d7e0e7; border-radius:8px;
+    box-shadow:var(--shadow); margin-bottom:24px;
+  }
+  .intro{padding:22px 25px}
+  .intro p:last-child{margin-bottom:0}
+  .notice{
+    border-left:5px solid var(--teal); background:var(--green-bg);
+    padding:12px 15px; margin:18px 0 0;
+  }
+  .notice strong{color:#075c56}
+  .section-card{padding:25px}
+  h2{font-size:1.42rem; color:var(--navy); margin:0 0 6px; line-height:1.25}
+  h3{font-size:1.08rem; color:var(--navy); margin:0 0 10px; line-height:1.3}
+  .section-lead{margin:0 0 20px; color:var(--muted)}
+  .required-note{color:var(--muted); font-size:.93rem; margin:0 0 18px}
+  .required{color:var(--danger); font-weight:700}
+  .field-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 20px}
+  .field-full{grid-column:1/-1}
+  label, legend{font-weight:700; color:#263b4c}
+  .help{font-size:.92rem; color:var(--muted); margin:4px 0 7px}
+  input[type="text"], select, textarea{
+    display:block; width:100%; border:1.5px solid #778b9a; border-radius:4px;
+    padding:10px 11px; color:var(--ink); background:#fff; font:inherit;
+  }
+  textarea{min-height:102px; resize:vertical}
+  textarea.short{min-height:78px}
+  input[type="text"]:focus, select:focus, textarea:focus, button:focus, input[type="checkbox"]:focus{
+    outline:3px solid var(--focus); outline-offset:2px;
+  }
+  .response-card{
+    border:1px solid #cbd7df; border-left:5px solid #4c9bd1;
+    padding:18px; border-radius:5px; background:#fcfdff; margin-top:18px;
+  }
+  .response-card h3{margin-bottom:14px}
+  .stack > * + *{margin-top:17px}
+  fieldset{
+    margin:0; padding:15px 16px 10px; border:1px solid #b9c9d3; border-radius:5px;
+    background:#fbfdff;
+  }
+  legend{padding:0 6px}
+  .check-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 18px; margin-top:7px}
+  .check-option{display:flex; align-items:flex-start; gap:9px; font-weight:400; color:var(--ink)}
+  .check-option input{width:18px; height:18px; margin:3px 0 0; flex:0 0 auto}
+  .actions{
+    position:fixed; left:0; right:0; bottom:0; z-index:50; background:#fff;
+    border-top:1px solid #c8d2da; box-shadow:0 -2px 10px rgba(0,0,0,.10);
+  }
+  .actions-inner{
+    max-width:1080px; margin:0 auto; padding:12px 20px;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  button{
+    appearance:none; border:2px solid var(--blue); background:var(--blue); color:#fff;
+    border-radius:4px; padding:9px 13px; font:700 .95rem Arial, Helvetica, sans-serif; cursor:pointer;
+  }
+  button:hover{background:#084b8b; border-color:#084b8b}
+  button.secondary{background:#fff; color:#124c7a}
+  button.secondary:hover{background:#eaf3fb}
+  button.danger{background:#fff; color:var(--danger); border-color:var(--danger)}
+  button.danger:hover{background:var(--danger-bg)}
+  .save-status{font-size:.92rem; color:#355267; margin-left:auto}
+  .summary-panel{padding:25px}
+  .summary-panel h2{border-bottom:2px solid #9cc9ea; padding-bottom:8px}
+  .summary-intro{color:var(--muted); margin:9px 0 18px}
+  .summary-section{margin:21px 0 0; break-inside:avoid}
+  .summary-section h3{background:var(--light-blue); padding:8px 10px; border-left:4px solid var(--blue); margin-bottom:10px}
+  .summary-item{margin:0 0 12px; break-inside:avoid}
+  .summary-label{font-weight:700; color:#263b4c}
+  .summary-value{margin:3px 0 0; white-space:pre-wrap}
+  .empty{color:#65747f; font-style:italic}
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  footer{padding:0 20px 28px; color:#586875; font-size:.9rem}
+  @media(max-width:700px){
+    h1{font-size:1.65rem}
+    .field-grid, .check-list{grid-template-columns:1fr}
+    .section-card,.intro,.summary-panel{padding:20px}
+    .save-status{margin-left:0; width:100%}
+  }
+  @media print{
+    @page{margin:.55in}
+    body{background:#fff; font-size:10.5pt; line-height:1.35}
+    header,.intro,#blueprint-form,.actions,footer,.skip-link{display:none!important}
+    main{max-width:none; padding:0; margin:0}
+    .summary-panel{display:block!important; box-shadow:none; border:0; padding:0; margin:0}
+    .summary-panel h2{font-size:17pt; color:#000; border-bottom:1.5px solid #000}
+    .summary-intro{font-size:10pt; color:#000}
+    .summary-section{margin-top:13px}
+    .summary-section h3{background:#f0f0f0!important; color:#000; border-left:3px solid #000; padding:5px 7px}
+    .summary-item{margin-bottom:8px}
+    .empty{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#blueprint-form">Skip to Blueprint form</a>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Creating Supportive Learning Environments</p>
+    <h1>Supportive Learning Environment Blueprint</h1>
+    <p class="subtitle">Part 2: Welcoming Learners</p>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="purpose-heading">
+    <h2 id="purpose-heading">Purpose</h2>
+    <p>Use this planning page to design or improve one focused part of how learners enter your teaching environment. Build on your Blueprint Part 1, Learner Entry Experience Review, and reflection. This is a practical design plan—not a full redesign of a course, rotation, session, or orientation process.</p>
+    <div class="notice">
+      <strong>Before you begin:</strong> Keep your completed Blueprint Part 1, Learner Entry Experience Review, and reflection available as references. Focus on one <strong>classroom, laboratory, simulation, clinical, or online learning environment</strong>.
+    </div>
+  </section>
+
+  <form id="blueprint-form" novalidate>
+    <section class="section-card" aria-labelledby="context-heading">
+      <h2 id="context-heading">1. Reconnect to My Teaching Context</h2>
+      <p class="section-lead">Briefly identify the context and the Part 1 priority this entry-experience improvement will address. You do not need to repeat your full Part 1 analysis.</p>
+      <p class="required-note"><span class="required" aria-hidden="true">*</span> Fields marked <strong>required</strong> identify core information expected in your submitted Blueprint. Review these fields before saving your PDF.</p>
+      <div class="field-grid">
+        <div>
+          <label for="environment">Selected learning environment and modality <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="environment-help">Example: Hybrid simulation course; in-person clinical rotation; asynchronous online course.</p>
+          <input id="environment" name="environment" type="text" aria-describedby="environment-help">
+        </div>
+        <div>
+          <label for="experience">Course, rotation, session, or learning experience <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="experience-help">Name the specific experience you are considering.</p>
+          <input id="experience" name="experience" type="text" aria-describedby="experience-help">
+        </div>
+        <div class="field-full">
+          <label for="part1priority">Relevant priority from Blueprint Part 1 <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="part1priority-help">Identify the priority this improvement will address. If it is a new priority, explain briefly why it needs attention now.</p>
+          <textarea id="part1priority" name="part1priority" class="short" aria-describedby="part1priority-help"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="focus-heading">
+      <h2 id="focus-heading">2. Focus of My Learner Entry Improvement</h2>
+      <p class="section-lead">Select one primary focus, then describe the specific part of the learner entry experience you will create, revise, or strengthen.</p>
+      <div class="stack">
+        <div>
+          <label for="focus">Primary focus <span class="required" aria-hidden="true">*</span></label>
+          <select id="focus" name="focus">
+            <option value="">Select one focus</option>
+            <option>Welcome communication before learners begin</option>
+            <option>Faculty introduction, availability, or early presence</option>
+            <option>Orientation to the learning environment, roles, or routines</option>
+            <option>Clear expectations for preparation, participation, communication, or performance</option>
+            <option>Purpose and relevance of the learning experience</option>
+            <option>Organization of essential information, materials, or technology</option>
+            <option>Early opportunities for questions, interaction, or connection</option>
+            <option>Other entry-experience improvement</option>
+          </select>
+        </div>
+        <div id="other-focus-wrap" hidden>
+          <label for="otherfocus">Other primary focus</label>
+          <input id="otherfocus" name="otherfocus" type="text">
+        </div>
+        <div>
+          <label for="improvement">What specifically will you improve? <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="improvement-help">Describe one focused improvement. For example, revise a pre-rotation message, add a simulation prebrief, create a Start Here sequence, or redesign a first laboratory-session orientation.</p>
+          <textarea id="improvement" name="improvement" aria-describedby="improvement-help"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="current-heading">
+      <h2 id="current-heading">3. Current Learner Entry Experience</h2>
+      <p class="section-lead">Describe the current experience briefly so you can make a meaningful, realistic improvement.</p>
+      <div class="stack">
+        <div>
+          <label for="current">What do learners currently encounter? <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="current-help">Briefly describe what learners receive, see, hear, or are expected to do before and during their first interactions with this environment.</p>
+          <textarea id="current" name="current" aria-describedby="current-help"></textarea>
+        </div>
+        <div>
+          <label for="preserve">What is working now?</label>
+          <p class="help" id="preserve-help">Identify one element of the current entry experience worth preserving.</p>
+          <textarea id="preserve" name="preserve" class="short" aria-describedby="preserve-help"></textarea>
+        </div>
+        <div>
+          <label for="barrier">What uncertainty or barrier does this improvement address? <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="barrier-help">Describe what learners may still be trying to figure out, locate, understand, or feel ready to do. Avoid assuming all learners experience this in the same way.</p>
+          <textarea id="barrier" name="barrier" aria-describedby="barrier-help"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="design-heading">
+      <h2 id="design-heading">4. Design the Improved Entry Experience</h2>
+      <p class="section-lead">Describe what learners will encounter after the improvement. You are planning the experience; you are not required to produce the final learner-facing artifact for this assignment.</p>
+
+      <div class="response-card">
+        <h3>4A. Learner Experience</h3>
+        <div class="stack">
+          <div>
+            <label for="encounter">At the beginning of this experience, learners will receive or encounter: <span class="required" aria-hidden="true">*</span></label>
+            <p class="help" id="encounter-help">Describe the revised message, orientation, activity, resource, routine, or interaction.</p>
+            <textarea id="encounter" name="encounter" aria-describedby="encounter-help"></textarea>
+          </div>
+          <div>
+            <label for="understand">This will help learners understand: <span class="required" aria-hidden="true">*</span></label>
+            <p class="help" id="understand-help">Identify the essential information, such as purpose, relevance, expectations, roles, routines, preparation, communication pathways, or available support.</p>
+            <textarea id="understand" name="understand" aria-describedby="understand-help"></textarea>
+          </div>
+          <div>
+            <label for="opportunity">This will give learners an opportunity to:</label>
+            <p class="help" id="opportunity-help">For example: locate essential information, confirm readiness, ask questions, meet relevant people, practice a routine, share a learning goal, or participate in a low-stakes activity.</p>
+            <textarea id="opportunity" name="opportunity" class="short" aria-describedby="opportunity-help"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="response-card">
+        <h3>4B. Faculty Communication and Presence</h3>
+        <div class="stack">
+          <div>
+            <label for="communicate">What will you communicate, and how? <span class="required" aria-hidden="true">*</span></label>
+            <p class="help" id="communicate-help">Include the key messages, format, timing, and communication channel. Examples include a welcome message, opening discussion, orientation guide, video, prebrief, first-day activity, or clinical check-in.</p>
+            <textarea id="communicate" name="communicate" aria-describedby="communicate-help"></textarea>
+          </div>
+          <div>
+            <label for="questions">How will learners know where to ask questions or seek clarification? <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="questions" name="questions"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="response-card">
+        <h3>4C. Organization and Access</h3>
+        <div class="stack">
+          <div>
+            <label for="essentials">What information, materials, tools, or resources must learners be able to locate or use early? <span class="required" aria-hidden="true">*</span></label>
+            <p class="help" id="essentials-help">Identify the essentials only.</p>
+            <textarea id="essentials" name="essentials" aria-describedby="essentials-help"></textarea>
+          </div>
+          <div>
+            <label for="access">How will you make these essentials easy to find and use? <span class="required" aria-hidden="true">*</span></label>
+            <p class="help" id="access-help">Describe how materials will be sequenced, organized, introduced, or made available when learners need them.</p>
+            <textarea id="access" name="access" aria-describedby="access-help"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="implementation-heading">
+      <h2 id="implementation-heading">5. Implementation Plan</h2>
+      <p class="section-lead">Keep the plan feasible within the realities of your teaching environment.</p>
+      <div class="field-grid">
+        <div>
+          <label for="timing">When will this occur? <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="timing-help">For example: before the course begins, during the first session, before the first clinical shift, or during the first week.</p>
+          <textarea id="timing" name="timing" class="short" aria-describedby="timing-help"></textarea>
+        </div>
+        <div>
+          <label for="create">What will I need to create, revise, or coordinate?</label>
+          <p class="help" id="create-help">Consider materials, communication, technology, colleagues, site processes, or other preparation.</p>
+          <textarea id="create" name="create" class="short" aria-describedby="create-help"></textarea>
+        </div>
+        <div>
+          <label for="constraints">What constraints should I plan for?</label>
+          <p class="help" id="constraints-help">Consider time, group size, clinical workflow, supervision, multiple sites or faculty, technology, or other realities.</p>
+          <textarea id="constraints" name="constraints" class="short" aria-describedby="constraints-help"></textarea>
+        </div>
+        <div>
+          <label for="firststep">What is my first implementation step? <span class="required" aria-hidden="true">*</span></label>
+          <p class="help" id="firststep-help">State one concrete next action.</p>
+          <textarea id="firststep" name="firststep" class="short" aria-describedby="firststep-help"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="benefit-heading">
+      <h2 id="benefit-heading">6. Anticipated Learner Benefit</h2>
+      <p class="section-lead">Complete the statement below with a specific anticipated benefit for learners.</p>
+      <label for="benefit">I expect this improvement to help learners begin the experience by: <span class="required" aria-hidden="true">*</span></label>
+      <p class="help" id="benefit-help">For example: understanding expectations earlier, locating resources more easily, recognizing the relevance of the learning, feeling more prepared to participate, or knowing how to seek clarification.</p>
+      <textarea id="benefit" name="benefit" aria-describedby="benefit-help"></textarea>
+    </section>
+  </form>
+
+  <section id="submission-summary" class="summary-panel" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">Blueprint Part 2 Submission Summary</h2>
+    <p class="summary-intro">Review this summary, then select <strong>Print / Save as PDF</strong>. The PDF includes only this completed summary.</p>
+    <div id="summary-content" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="actions" aria-label="Blueprint actions">
+  <div class="actions-inner">
+    <button type="button" id="save-btn">Save Progress</button>
+    <button type="button" id="download-btn" class="secondary">Download Backup</button>
+    <button type="button" id="restore-btn" class="secondary">Restore Backup</button>
+    <input id="restore-file" class="sr-only" type="file" accept=".json,application/json">
+    <button type="button" id="print-btn" class="secondary">Print / Save as PDF</button>
+    <button type="button" id="clear-btn" class="danger">Clear Responses</button>
+    <span id="save-status" class="save-status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+
+<footer>
+  <p>Creating Supportive Learning Environments Medallion &middot; Supportive Learning Environment Blueprint, Part 2: Welcoming Learners</p>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = "uthsc-sle-blueprint-part2-v1";
+  const form = document.getElementById("blueprint-form");
+  const status = document.getElementById("save-status");
+  const focus = document.getElementById("focus");
+  const otherWrap = document.getElementById("other-focus-wrap");
+  const fields = Array.from(form.querySelectorAll("input[type='text'], textarea, select"));
+
+  const labels = {
+    environment:"Selected learning environment and modality",
+    experience:"Course, rotation, session, or learning experience",
+    part1priority:"Relevant priority from Blueprint Part 1",
+    focus:"Primary focus",
+    otherfocus:"Other primary focus",
+    improvement:"What specifically will you improve?",
+    current:"What do learners currently encounter?",
+    preserve:"What is working now?",
+    barrier:"What uncertainty or barrier does this improvement address?",
+    encounter:"At the beginning of this experience, learners will receive or encounter",
+    understand:"This will help learners understand",
+    opportunity:"This will give learners an opportunity to",
+    communicate:"What will you communicate, and how?",
+    questions:"How will learners know where to ask questions or seek clarification?",
+    essentials:"What information, materials, tools, or resources must learners be able to locate or use early?",
+    access:"How will you make these essentials easy to find and use?",
+    timing:"When will this occur?",
+    create:"What will I need to create, revise, or coordinate?",
+    constraints:"What constraints should I plan for?",
+    firststep:"What is my first implementation step?",
+    benefit:"I expect this improvement to help learners begin the experience by"
+  };
+  const sectionMap = [
+    {title:"1. Reconnect to My Teaching Context", keys:["environment","experience","part1priority"]},
+    {title:"2. Focus of My Learner Entry Improvement", keys:["focus","otherfocus","improvement"]},
+    {title:"3. Current Learner Entry Experience", keys:["current","preserve","barrier"]},
+    {title:"4A. Learner Experience", keys:["encounter","understand","opportunity"]},
+    {title:"4B. Faculty Communication and Presence", keys:["communicate","questions"]},
+    {title:"4C. Organization and Access", keys:["essentials","access"]},
+    {title:"5. Implementation Plan", keys:["timing","create","constraints","firststep"]},
+    {title:"6. Anticipated Learner Benefit", keys:["benefit"]}
+  ];
+
+  function esc(value){
+    return String(value || "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[char]));
+  }
+  function valueFor(key){
+    const el = document.getElementById(key);
+    return el ? el.value.trim() : "";
+  }
+  function updateOtherFocus(){
+    const isOther = focus.value === "Other entry-experience improvement";
+    otherWrap.hidden = !isOther;
+    if(!isOther) document.getElementById("otherfocus").value = "";
+  }
+  function makeSummary(){
+    let output = "";
+    sectionMap.forEach(section => {
+      const items = section.keys
+        .map(key => ({key, label:labels[key], value:valueFor(key)}))
+        .filter(item => item.value);
+      if(items.length){
+        output += `<section class="summary-section"><h3>${esc(section.title)}</h3>`;
+        items.forEach(item => {
+          output += `<div class="summary-item"><div class="summary-label">${esc(item.label)}</div><div class="summary-value">${esc(item.value)}</div></div>`;
+        });
+        output += `</section>`;
+      }
+    });
+    if(!output){
+      output = `<p class="empty">Your completed responses will appear here as you work.</p>`;
+    }
+    document.getElementById("summary-content").innerHTML = output;
+  }
+  function getData(){
+    const data = {};
+    fields.forEach(el => data[el.id] = el.value);
+    return data;
+  }
+  function applyData(data){
+    fields.forEach(el => {
+      if(Object.prototype.hasOwnProperty.call(data, el.id)) el.value = data[el.id];
+    });
+    updateOtherFocus();
+    makeSummary();
+  }
+  function save(showMessage=true){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getData()));
+      if(showMessage){
+        status.textContent = "Progress saved in this browser.";
+        setTimeout(() => { if(status.textContent === "Progress saved in this browser.") status.textContent = ""; }, 3500);
+      }
+    }catch(err){
+      status.textContent = "Your browser could not save progress. Download a backup before leaving this page.";
+    }
+  }
+  function load(){
+    try{
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if(saved) {
+        applyData(JSON.parse(saved));
+        status.textContent = "Saved progress restored from this browser.";
+        setTimeout(() => { if(status.textContent.includes("restored")) status.textContent = ""; }, 3500);
+      } else {
+        makeSummary();
+      }
+    }catch(err){ makeSummary(); }
+  }
+  function filenameDate(){
+    const d = new Date();
+    return d.toISOString().slice(0,10);
+  }
+  fields.forEach(el => {
+    el.addEventListener("input", () => { makeSummary(); save(false); });
+    el.addEventListener("change", () => { makeSummary(); save(false); });
+  });
+  focus.addEventListener("change", () => { updateOtherFocus(); makeSummary(); save(false); });
+
+  document.getElementById("save-btn").addEventListener("click", () => save(true));
+  document.getElementById("download-btn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({
+      tool:"Supportive Learning Environment Blueprint Part 2",
+      savedOn:new Date().toISOString(),
+      responses:getData()
+    }, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "SLEBlueprint_Part2_Backup_" + filenameDate() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+    status.textContent = "Backup downloaded.";
+  });
+  document.getElementById("restore-btn").addEventListener("click", () => document.getElementById("restore-file").click());
+  document.getElementById("restore-file").addEventListener("change", function(){
+    const file = this.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = event => {
+      try{
+        const data = JSON.parse(event.target.result);
+        applyData(data.responses || data);
+        save(false);
+        status.textContent = "Backup restored. Review your responses before saving or printing.";
+      }catch(err){
+        status.textContent = "That file could not be restored. Select a Blueprint Part 2 backup file.";
+      }
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+  document.getElementById("print-btn").addEventListener("click", () => {
+    makeSummary();
+    window.print();
+  });
+  document.getElementById("clear-btn").addEventListener("click", () => {
+    if(confirm("Clear all responses from this Blueprint page? This cannot be undone unless you have downloaded a backup.")){
+      form.reset();
+      otherWrap.hidden = true;
+      localStorage.removeItem(STORAGE_KEY);
+      makeSummary();
+      status.textContent = "Responses cleared.";
+      document.getElementById("environment").focus();
+    }
+  });
+  load();
+})();
+</script>
+</body>
+</html>
